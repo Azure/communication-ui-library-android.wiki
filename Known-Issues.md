@@ -5,3 +5,4 @@ Below is a list of known issues related to this sample. These issues are activel
 - Calling library crash for invalid ACS token
 - For API 21 and 22, calling SDK crashes on emulator
 - For API 21 and 22, UI library crashes if display name (remote participant) has emoji
+- Call is failing to connect randomly
