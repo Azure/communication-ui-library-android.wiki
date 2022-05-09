@@ -19,11 +19,12 @@ Raw File Size (APK Size) represents the unzipped size of the entity on disk wh
 
 To provide another perspective, an [open source visual tool](https://github.com/spotify/ruler) was also used to provide breakdown of the application size by component. The results are illustrated below (without any code obfuscation applied) 
 
-<img src="https://user-images.githubusercontent.com/27473340/164125177-51819aa3-1b75-408b-b5b8-7b1b0d5db567.png" width="600">
-<img src="https://user-images.githubusercontent.com/27473340/164125178-4a1bff5a-9dae-45f0-8d20-d88d55029acd.png" width="600">
+<img src="https://user-images.githubusercontent.com/27473340/164125177-51819aa3-1b75-408b-b5b8-7b1b0d5db567.png" width="600"><br/>
 
 
-Based on the above 2 diagrams, we can see that the main contributor to the overall app size is the Calling SDK.  <br/>
+Based on the above size breakdown diagram, we can see that the main contributor to the overall app size is the Calling SDK.  <br/>
+
+
 
 
 ## How to Reduce Application Size
@@ -62,15 +63,7 @@ Proguard process:<br/>
 <img src="https://user-images.githubusercontent.com/27473340/164282448-ec221c6b-6448-4934-b8ac-467e2b07a916.png" width="600"><br/>
 
 R8 process:<br/>
-<img src="https://user-images.githubusercontent.com/27473340/164282534-5527247c-b180-41a9-842f-f8700b7f209c.png" width="600"><br/>
-
-The size reductions that can be achieved using Proguard/R8 is illustrated in the following table:
-| Format/Approach  | Original APK | APK with<br/> Proguard | AAB | AAB with<br/> Proguard |
-| --------- | ------------------- | --------- | ------------------- | ------------------- | 
-| App Size<br/> (Google P4a)<br/>API31 | <img src="https://user-images.githubusercontent.com/27473340/164283508-870b3a87-8019-47e7-950a-5b737aa40207.png" width="200"> | <img src="https://user-images.githubusercontent.com/27473340/164283705-a1fb0ef3-0db8-42c7-acaa-8fa6288c4ff7.png" width="200"> | <img src="https://user-images.githubusercontent.com/27473340/164283886-bb4985ba-1c06-4ae2-a35e-2ef7124a8702.png" width="200"> | <img src="https://user-images.githubusercontent.com/27473340/164283936-f03e7c7a-1c5e-4a9e-b5d8-f6cf8cb7ed5d.png" width="200"> |
-
-In the case of the Calling Composite Demo app, the size reductions using Proguard is slightly better than using Android R8.  However, the difference is small, and therefore, either approach (Proguard / R8) is recommended.
-
+<img src="https://user-images.githubusercontent.com/27473340/164282534-5527247c-b180-41a9-842f-f8700b7f209c.png" width="600"><br/><br/>
 
 Enabling Proguard/R8 is straightforward, just set minify and shrinkResources to true in the buildType block for app module’s build.gradle and be sure to include the proguard/R8 config file “acs-mobile-ui.pro: <br/> 
 
@@ -85,4 +78,22 @@ buildTypes {
 } 
 ```
 
-A full example demonstrating R8 support can be found in the Public preview GitHub repo. 
+A full example demonstrating R8 support can be found in the Public preview GitHub repo. <br/>
+
+## Application Size Reduction Results
+
+The size reductions that can be achieved using Proguard/R8 is illustrated in the following table:
+| Format/Approach  | Original APK | APK with<br/> Proguard | AAB | AAB with<br/> Proguard |
+| --------- | ------------------- | --------- | ------------------- | ------------------- | 
+| App Size<br/> (Google P4a)<br/>API31 | <img src="https://user-images.githubusercontent.com/27473340/164283508-870b3a87-8019-47e7-950a-5b737aa40207.png" width="200"> | <img src="https://user-images.githubusercontent.com/27473340/164283705-a1fb0ef3-0db8-42c7-acaa-8fa6288c4ff7.png" width="200"> | <img src="https://user-images.githubusercontent.com/27473340/164283886-bb4985ba-1c06-4ae2-a35e-2ef7124a8702.png" width="200"> | <img src="https://user-images.githubusercontent.com/27473340/164283936-f03e7c7a-1c5e-4a9e-b5d8-f6cf8cb7ed5d.png" width="200"> |
+
+In the case of the Calling Composite Demo app, the size reductions using Proguard is slightly better than using Android R8.  However, the difference is small, and therefore, either approach (Proguard / R8) is recommended.  
+The size reduction can be visualized from another perspective:
+
+<img src="https://user-images.githubusercontent.com/27473340/167454464-469bb6f5-747b-4d68-bebf-fe261debc72b.png" width="600"><br/>
+<img src="https://user-images.githubusercontent.com/27473340/167454470-498eab53-483d-4144-88fe-688cedee702e.png" width="600">
+
+<br/>
+
+Based on the above 2 diagrams, we can see that the Calling Composite Library beta.3 version can be reduced in size from 1.1 Mb to 868.2 Kb, or by around 21% using the approach of applying Proguard/R8 to the AAB approach.    <br/>
+
