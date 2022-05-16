@@ -4,3 +4,4 @@
 - For API 21 and 22, calling SDK crashes on emulator
 - For API 21 and 22, UI library crashes if display name (remote participant) has emoji
 - Call is failing to connect randomly
+- On some Samsung devices, audio to remote participants is not hearable until speaker, speaks very near to mic
