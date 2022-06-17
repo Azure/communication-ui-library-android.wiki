@@ -5,3 +5,4 @@
 - For API 21 and 22, UI library crashes if display name (remote participant) has emoji
 - On some Samsung devices, audio to remote participants is not hearable until speaker, speaks very near to mic
 - After call resume from hold, video stream from local participants is not visible to remote participants
+- During internet disconnect, call resume from hold, does not work and end call does not work
