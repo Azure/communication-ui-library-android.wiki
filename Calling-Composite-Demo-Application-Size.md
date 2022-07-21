@@ -7,15 +7,20 @@ The memory investigation was conducted according to the following process:
 * Included Mobile UI calling library dependency into sample application by excluding transitive dependencies (Fluent UI + Calling SDK) 
 
 
-Raw File Size (APK Size) represents the unzipped size of the entity on disk while Download Size represents the estimated compressed size of the entity as it would be delivered by Google Play.  Note that these results were obtained based on [Beta.1](https://github.com/Azure/communication-ui-library-android/releases/tag/v1.0.0-beta.1), so the latest sizes may have increased over time as new features are added.
+Raw File Size (APK Size) represents the unzipped size of the entity on disk while Download Size represents the estimated compressed size of the entity as it would be delivered by Google Play.  Note that these results were obtained based on [Beta.1](https://github.com/Azure/communication-ui-library-android/releases/tag/v1.0.0-beta.1), so the latest sizes may have increased over time as new features are added.<br/>
+<br/>
 
+| Dependencies  | APK Size |   |   |   |   |   | Download Size |   |   |  
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+  | Universal | x86 | x86_64 | armeabi-v7a | arm64-v8a |   | Universal | x86 | x86_64 | armeabi-v7a | arm64-v8a
+Empty App | 3.1 | 3.1 | 3.1 | 3.1 | 3.1 |   | 2.3 | 2.3 | 2.3 | 2.3 | 2.3
+CallingUI library added | 56.2 | 19.3 | 19.3 | 17.5 | 19.1 |   | 54.7 | 18.2 | 18.3 | 16.4 | 18
+Chat SDK added | 13.5 | 7.5 | 7.5 | 7.1 | 7.4 |   | 12.7 | 6.7 | 6.8 | 6.3 | 6.6
+CallingUI library + ChatSDK added | 57.4 | 20.5 | 20.5 | 18.7 | 20.3 |   | 55.9 | 19.4 | 19.4 | 17.6 | 19.2
+  |   |   |   |   |   |   |   |   |   |   |  
+<br/>
 
-| Dependencies  | APK Size  | Download Size |
-| --------- | ------------------- | --------- |
-| No dependency (sample app) |  7.4 Mb  | 2.8 Mb  |
-| Fluent UI | 8.8 Mb | 3.3 Mb | 
-| Fluent UI + <br/>Mobile UI Calling Library | 8.8 Mb | 3.3 Mb | 
-| Fluent UI + <br/>Mobile UI Calling Library +<br/>Calling SDK| 135.4 Mb<br/>CallingSDK ABI sizes <br/>x86 – 31.9 mb <br/>X86_64 – 33.9 mb<br/>Arm64-v8a – 34.5 mb<br/> Armeabi-v7a – 22.5 mb  | 53.7 Mb<br/>CallingSDK ABI sizes <br/>x86 – 12.8 mb <br/>X86_64 – 12.8 mb<br/>Arm64-v8a – 12.5 mb<br/> Armeabi-v7a – 10.9 mb | 
+*Note: no size optimization/minification is enabled.
 
 To provide another perspective, an [open source visual tool](https://github.com/spotify/ruler) was also used to provide breakdown of the application size by component. The results are illustrated below (without any code obfuscation applied) 
 
