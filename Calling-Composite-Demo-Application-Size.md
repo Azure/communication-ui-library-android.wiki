@@ -4,7 +4,7 @@
 
 Total Size for each package + Platform Range.
 
-Supported Platforms are X86/X86_64/ARMv7/ARM64v8a 
+Supported Platforms are x86/x86_64/armeabi-v7a/arm64-v8a 
 
 | Module  | UI Library Size | Total Size | Platform Range |
 | ------------ | ------------ | ------------ | ------------ |
