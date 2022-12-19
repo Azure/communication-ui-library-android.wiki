@@ -2,7 +2,9 @@
 
 ### Size estimates of the Calling SDK Components
 
-Total Size for each package + Platform Range. If using AAB, platform's can be decoupled from delivered size. I.e. Calling UI for arm64 would be 1.5
+Total Size for each package + Platform Range.
+
+Supported Platforms are X86/X86_64/ARMv7/ARM64v8a 
 
 | Module  | UI Library Size | Total Size | Platform Range |
 | ------------ | ------------ | ------------ | ------------ |
