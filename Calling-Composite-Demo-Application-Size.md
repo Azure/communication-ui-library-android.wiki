@@ -1,36 +1,20 @@
 ## APK Size Breakdown
 
-An investigation was carried out to assess the current size of the Calling Composite Demo app.
-The memory investigation was conducted according to the following process: 
+### Size estimates of the Calling SDK Components
 
-* Created Android sample application and measured APK size. 
-* Included Mobile UI calling library dependency into sample application by excluding transitive dependencies (Fluent UI + Calling SDK) 
+Total Size for each package + Platform Range. If using AAB, platform's can be decoupled from delivered size. I.e. Calling UI for arm64 would be 1.5
 
+| Module  | UI Library Size | Total Size | Platform Range |
+| ------------ | ------------ | ------------ | ------------ |
+|  Calling UI Library | 1.5mb |  56.2mb | 16.4mb -> 19.3mb |
+|  Chat UI Library | 1.1mb | 14.6mb | 6.3mb -> 7.5mb |
+|  Calling UI + Chat UI | 2.6mb | 58.5mb | 17.6mb -> 20.5mb |
 
-Raw File Size (APK Size) represents the unzipped size of the entity on disk while Download Size represents the estimated compressed size of the entity as it would be delivered by Google Play.  Note that these results were obtained based on [Beta.1](https://github.com/Azure/communication-ui-library-android/releases/tag/v1.0.0-beta.1), so the latest sizes may have increased over time as new features are added.<br/>
-<br/>
+### Understanding the Size
 
-| Dependencies  | APK Size |   |   |   |   |   | Download Size |   |   |  
--- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
-  | Universal | x86 | x86_64 | armeabi-v7a | arm64-v8a |   | Universal | x86 | x86_64 | armeabi-v7a | arm64-v8a
-Empty App | 3.1 | 3.1 | 3.1 | 3.1 | 3.1 |   | 2.3 | 2.3 | 2.3 | 2.3 | 2.3
-CallingUI library added | 56.2 | 19.3 | 19.3 | 17.5 | 19.1 |   | 54.7 | 18.2 | 18.3 | 16.4 | 18
-Chat SDK added | 13.5 | 7.5 | 7.5 | 7.1 | 7.4 |   | 12.7 | 6.7 | 6.8 | 6.3 | 6.6
-CallingUI library + ChatSDK added | 57.4 | 20.5 | 20.5 | 18.7 | 20.3 |   | 55.9 | 19.4 | 19.4 | 17.6 | 19.2
-  |   |   |   |   |   |   |   |   |   |   |  
-<br/>
-
-*Note: no size optimization/minification is enabled.
-
-To provide another perspective, an [open source visual tool](https://github.com/spotify/ruler) was also used to provide breakdown of the application size by component. The results are illustrated below (without any code obfuscation applied) 
-
-<img src="https://user-images.githubusercontent.com/27473340/164125177-51819aa3-1b75-408b-b5b8-7b1b0d5db567.png" width="600"><br/>
-
-
-Based on the above size breakdown diagram, we can see that the main contributor to the overall app size is the Calling SDK.  <br/>
-
-
-
+- UI Calling/UI Chat provides Java and Android system resources. In both cases this is less than a 2mb impact on the client application.
+- Calling/Chat SDK provide native components. These components represent a majority of the size.
+- Using AAB is encouraged, as it'll keep the per-platform size to < 20mb for Calling, and < 9mb for Chat.
 
 ## How to Reduce Application Size
 
