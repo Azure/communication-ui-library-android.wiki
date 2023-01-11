@@ -1,0 +1,1 @@
+- Random issue: participant join events are displayed multiple times 
