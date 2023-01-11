@@ -1,1 +1,1 @@
-- Random issue: participant join events are displayed multiple times 
+- Sometimes participant join events are displayed multiple time
